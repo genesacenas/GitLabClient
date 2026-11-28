@@ -12,7 +12,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Unzip project
-        run: unzip -q GitLabClient.zip
+        run: unzip -q GitLabClient(2).zip
       - name: Fix javac flags
         run: sed -i 's/-source 8 -target 8 -bootclasspath "$AJAR"/--release 8 -classpath "$AJAR"/' GitLabClient/build.sh
       - name: Build APK
