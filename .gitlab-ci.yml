@@ -1,0 +1,15 @@
+# GitLab CI: builds the APK with build.sh (no Gradle).
+image: ghcr.io/cirruslabs/android-sdk:34
+
+stages: [build]
+
+build_apk:
+  stage: build
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq zip
+  script:
+    - bash build.sh
+  artifacts:
+    name: GitClient-apk
+    paths: [GitLabClient.apk]
+    expire_in: 30 days
